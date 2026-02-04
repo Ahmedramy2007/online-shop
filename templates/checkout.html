@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <style>
+        /* Reuse the provided CSS */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 50px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .checkout-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .checkout-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .checkout-section p {
+            margin: 10px 0;
+        }
+
+        .checkout-section input[type="text"],
+        .checkout-section input[type="email"],
+        .checkout-section input[type="number"],
+        .checkout-section input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .checkout-section .order-summary {
+            margin-top: 20px;
+        }
+
+        .checkout-section .order-summary ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .checkout-section .order-summary ul li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .checkout-section .order-summary ul li:last-child {
+            font-weight: bold;
+            border-bottom: none;
+        }
+
+        .checkout-section .checkout-button {
+            background-color: #5cb85c;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .checkout-section .checkout-button:hover {
+            background-color: #4cae4c;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('register') }}">Register</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="content">
+        <div class="checkout-section">
+            <h2>Shipping Information</h2>
+            <form action="{{ url_for('process_checkout') }}" method="POST">
+                <input type="text" name="full_name" placeholder="Full Name" required>
+                <input type="text" name="address" placeholder="Address" required>
+                <input type="text" name="city" placeholder="City" required>
+                <input type="text" name="state" placeholder="State" required>
+                <input type="text" name="zip" placeholder="Zip Code" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="email" name="email" placeholder="Email" required>
+
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <ul>
+                        {% for item in cart_items %}
+                        <li>
+                            <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                            <span>${{ item.product.price * item.quantity }}</span>
+                        </li>
+                        {% endfor %}
+                        <li>
+                            <span>Total:</span>
+                            <span>${{ total_price }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="checkout-button">Proceed to Payment</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Your Web App. All rights reserved.</p>
+    </footer>
+</body>
+</html>

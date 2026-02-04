@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <style>
+        /* Reuse the CSS provided */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        header nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li {
+            display: inline;
+            margin: 0 10px;
+        }
+
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .cart-items {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item h3 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .cart-item p {
+            margin: 0;
+        }
+
+        .cart-item input[type="number"] {
+            width: 50px;
+            padding: 5px;
+            margin-left: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .cart-item button {
+            background-color: #d9534f;
+            color: #fff;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .total-price {
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+
+        .checkout-btn {
+            background-color: #5cb85c;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('register') }}">Register</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="content">
+        <h1>Your Cart</h1>
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item">
+                <div>
+                    <h3>{{ item.product.name }}</h3>
+                    <p>Price: ${{ item.product.price }}</p>
+                    <p>Quantity:
+                        <form action="{{ url_for('update_cart', cart_item_id=item.id) }}" method="POST" style="display: inline;">
+                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                            <button type="submit">Update</button>
+                        </form>
+                    </p>
+                </div>
+                <div>
+                    <form action="{{ url_for('remove_from_cart', cart_item_id=item.id) }}" method="POST">
+                        <button type="submit">Remove</button>
+                    </form>
+                </div>
+            </div>
+
+            {% endfor %}
+        </div>
+
+        <div class="total-price">
+            Total: ${{ total_price }}
+                                    <a href="/buy_item/{{total_price}}"> pay this item </a>
+
+        </div>
+
+        <form action="" method="GET">
+            <button type="submit" class="checkout-btn">Proceed to Checkout</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Your Web App. All rights reserved.</p>
+    </footer>
+</body>
+</html>
